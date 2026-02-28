@@ -1,0 +1,45 @@
+import { useState } from 'react'
+
+const PersonAdditionForm=({persons,setPersons})=>{
+
+  const [newName, setNewName] = useState('')
+  const [newPhone,setNewPhone]= useState('')
+
+  const handleNameChange= (event)=>{
+    setNewName(event.target.value)
+  }
+
+    const handlePhoneChange=(e)=>{
+    e.preventDefault()
+    setNewPhone(e.target.value)
+  }
+
+  const handleSubmitPerson = (event)=>{
+    event.preventDefault()
+    if(persons.find((person)=>person.name === newName)) alert(`${newName} is already added to phonebook`)
+    else{
+      const newPerson={
+        name: newName,
+        phone: newPhone
+      }
+      setPersons(persons.concat(newPerson))
+      setNewName("")
+      setNewPhone("")
+    }
+  }
+  return(
+    <form onSubmit={handleSubmitPerson}>
+        <div>
+          name: <input value={newName} onChange={handleNameChange}/>
+        </div>
+        <div>
+          phone: <input value ={newPhone} onChange={handlePhoneChange}/>
+        </div>
+        <div>
+          <button type="submit">add</button>
+        </div>
+    </form>
+  )
+}
+
+export default PersonAdditionForm
