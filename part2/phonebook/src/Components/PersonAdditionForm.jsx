@@ -14,8 +14,11 @@ const PersonAdditionForm=({persons,setPersons})=>{
     setNewPhone(e.target.value)
   }
 
+  //we first verify that the person doesnt exist in the phonebook
+  //and then we update the Persons array
   const handleSubmitPerson = (event)=>{
     event.preventDefault()
+    
     if(persons.find((person)=>person.name === newName)) alert(`${newName} is already added to phonebook`)
     else{
       const newPerson={

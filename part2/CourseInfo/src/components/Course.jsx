@@ -9,7 +9,7 @@ const Course=({course})=>{
   ) 
 }
 
-// Header components that renders the course name
+
 const Header=(props)=>{
   return (
     <h2>
