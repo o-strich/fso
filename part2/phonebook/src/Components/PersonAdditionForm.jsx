@@ -1,6 +1,8 @@
 import { useState } from 'react'
 
-const PersonAdditionForm=({persons,setPersons})=>{
+
+
+const PersonAdditionForm=({persons,setPersons,create})=>{
 
   const [newName, setNewName] = useState('')
   const [newPhone,setNewPhone]= useState('')
@@ -21,13 +23,16 @@ const PersonAdditionForm=({persons,setPersons})=>{
     
     if(persons.find((person)=>person.name === newName)) alert(`${newName} is already added to phonebook`)
     else{
+      
       const newPerson={
         name: newName,
-        phone: newPhone
+        number: newPhone
       }
-      setPersons(persons.concat(newPerson))
-      setNewName("")
-      setNewPhone("")
+      create(newPerson).then((responsePerson)=>{
+        setPersons(persons.concat(responsePerson))
+        setNewName("")
+        setNewPhone("")
+      })
     }
   }
   return(

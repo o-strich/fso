@@ -3,7 +3,7 @@ import Person from "./Person"
 const Persons =({persons})=>{
   return (
     <ul>
-      {persons.map((person)=>{return (<Person key={person.name} person={person}/>)})}
+      {persons.map((person)=>{return (<Person key={person.id} person={person}/>)})}
       </ul>
   )
 }

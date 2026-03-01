@@ -4,8 +4,8 @@ import { useEffect } from 'react'
 import Persons from './Components/Persons'
 import Filter from  "./Components/Filter"
 import PersonAdditionForm from "./Components/PersonAdditionForm"
-import axios from 'axios'
 
+import personService from './services/persons'
 
 const App = () => {
 
@@ -15,9 +15,9 @@ const App = () => {
 
   useEffect(
     ()=>{
-      axios
-      .get('http://localhost:3001/persons')
-      .then(response=>{setPersons(response.data)})
+      personService
+      .getAll()
+      .then(initialPersons=>{setPersons(initialPersons)})
     },[]
   )
   // Filter input value and handlers are defined here
@@ -36,7 +36,7 @@ const App = () => {
   return (
     <div>
       <h2>Phonebook</h2>
-      <PersonAdditionForm persons={persons} setPersons={setPersons}/>
+      <PersonAdditionForm persons={persons} setPersons={setPersons} create={personService.create}/>
       <h2>Numbers</h2>
       <Persons persons={filteredPersons}/>
       <Filter input={filterInput} onChange={handleFilter}/>
