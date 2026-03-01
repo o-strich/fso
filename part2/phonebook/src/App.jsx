@@ -38,7 +38,7 @@ const App = () => {
       <h2>Phonebook</h2>
       <PersonAdditionForm persons={persons} setPersons={setPersons} create={personService.create}/>
       <h2>Numbers</h2>
-      <Persons persons={filteredPersons}/>
+      <Persons persons={filteredPersons} setPersons={setPersons}/>
       <Filter input={filterInput} onChange={handleFilter}/>
       <div> {filterInput}</div>
     </div>

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-
+import personService from '../services/persons'
 
 
 const PersonAdditionForm=({persons,setPersons,create})=>{
@@ -20,8 +20,16 @@ const PersonAdditionForm=({persons,setPersons,create})=>{
   //and then we update the Persons array
   const handleSubmitPerson = (event)=>{
     event.preventDefault()
-    
-    if(persons.find((person)=>person.name === newName)) alert(`${newName} is already added to phonebook`)
+    const existingPerson=persons.find((person)=>person.name.toLowerCase() === newName.toLowerCase())
+    if(existingPerson){
+
+        if(window.confirm(`${existingPerson.name} already exists, do you want to update their number?`)){
+          const personToUpdate={...existingPerson,number:newPhone}
+          personService.update(existingPerson.id,personToUpdate)
+          .then((changedPerson=>setPersons(persons.map(person => person.id === existingPerson.id ? changedPerson : person))))
+        }
+
+      }
     else{
       
       const newPerson={

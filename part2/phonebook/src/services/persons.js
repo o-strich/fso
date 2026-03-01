@@ -13,7 +13,12 @@ const create =(object)=>{
 }
 
 const update=(id,object)=>{
-    return axios.put(axios.put(`${URL}/${id}`),object)
+    return axios.put(`${URL}/${id}`,object)
     .then(response=>response.data)
 }
-export default {getAll,create,update}
+
+const deleteNote=(id)=>{
+    return axios.delete(`${URL}/${id}`).
+    then(response=>response.data)
+}
+export default {getAll,create,update,deleteNote}
