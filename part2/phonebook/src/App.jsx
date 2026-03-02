@@ -9,13 +9,17 @@ import personService from './services/persons'
 
 const App = () => {
 
-
-
   const [persons, setPersons] = useState([])
   const [message, setMessage] = useState(null)
 
+  useEffect(
+    ()=>{
+      personService
+      .getAll()
+      .then(initialPersons=>{setPersons(initialPersons)})
+    },[]
+  )
 
-  //
   const [newName, setNewName] = useState('')
   const [newPhone,setNewPhone]= useState('')
 
@@ -75,13 +79,7 @@ const App = () => {
     }
 
 
-  useEffect(
-    ()=>{
-      personService
-      .getAll()
-      .then(initialPersons=>{setPersons(initialPersons)})
-    },
-  )
+
 
   const [filterInput,setFilterInput]=useState('')
   const handleFilter=(e)=>{
@@ -93,13 +91,38 @@ const App = () => {
   )
 
 
+
+    const handleDeletion=(id)=>{
+      const personToDelete=persons.find(person =>person.id===id)
+      
+      if(window.confirm(`Delete ${personToDelete.name}?`)){
+        
+        personService.deleteNote(id).
+          then(()=>{
+            
+
+            setPersons( persons.filter((person)=>person.id !==id ))
+        })
+          .catch((err) => {
+            console.log(err);
+              setMessage(`Error: ${personToDelete.name} was already deleted`)
+              console.log(err)
+              console.log (message)
+              setTimeout(()=>{
+                setMessage(null)
+              },5000)
+              setPersons(persons.filter((p)=>{p.id!== personToDelete.id}))
+          })
+      }
+  }
+
   return (
     <div>
       <h2>Phonebook</h2>
       <PersonAdditionForm newName={newName} newPhone={newPhone} handleSubmitPerson={handleSubmitPerson} handleNameChange={handleNameChange} handlePhoneChange={handlePhoneChange}/>
       <Notification message={message}/>
       <h2>Numbers</h2>
-      <Persons persons={filteredPersons} setPersons={setPersons}/>
+      <Persons persons={filteredPersons} handleDeletion={handleDeletion}/>
       <Filter input={filterInput} onChange={handleFilter}/>
       
       <div> {filterInput}</div>
